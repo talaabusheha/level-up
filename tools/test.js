@@ -78,7 +78,7 @@ for(const state of ['before','live','after']){
   assert.equal(p.get('after-booking').hidden,state!=='after');
 }
 t=run('',start-1000);
-t.get('skip-intro').click();assert.equal(t.get('door-screen').hidden,false);
+assert.equal(t.get('door-screen').hidden,false);
 t.get('open-door').click();t.timeouts.forEach(fn=>fn());assert.equal(t.get('door-screen').hidden,true);
 t.get('ics-download').click();assert.equal(t.downloadName(),'Level-Up-Grand-Opening.ics');
 t.blob().text().then(ics=>{

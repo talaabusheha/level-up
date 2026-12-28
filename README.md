@@ -1,10 +1,10 @@
 # Level Up Barber Shop — mobile invitation
 
-This is a static, single-page site. No server-side code, database, analytics, cookies, or external scripts are used. The optional first-visit intro flag is stored in localStorage. Names entered for the VIP pass stay in the browser and are drawn onto a local canvas. Calendar downloads and sharing happen only when the visitor requests them.
+This is a static, single-page site. No server-side code, database, analytics, cookies, or external scripts are used. Names entered for the VIP pass stay in the browser and are drawn onto a local canvas. Calendar downloads and sharing happen only when the visitor requests them.
 
 ## Preview
 
-Open `index.html` with the whole folder intact. The loading intro can be skipped. Tap the door to reveal the invitation. The portrait layout fills a phone screen and is centered on wider screens, with a maximum width of 430px. Adjust `--card-width` in `styles.css` to change that width.
+Open `index.html` with the whole folder intact. The door appears immediately. Tap it to open the glass panels and move into the salon. The portrait layout fills a phone screen and is centered on wider screens, with a maximum width of 430px. Adjust `--card-width` in `styles.css` to change that width.
 
 To preview the event states, append one of these to the deployed URL or local file URL.
 

@@ -262,40 +262,25 @@ const SITE_URL = 'https://your-invite-link.vercel.app';
   });
 
   // The overlay is an optional enhancement; without JS the invitation remains readable.
-  const intro = $('intro'), door = $('door-screen'), main = $('invitation');
-  let seen = false, finished = false, opened = false, timer;
-  try { seen = localStorage.getItem('level-up-intro-seen') === '1'; } catch (_) {}
+  const door = $('door-screen'), main = $('invitation');
+  let opened = false;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function showDoor() {
-    if (finished) return;
-    finished = true; clearInterval(timer);
-    try { localStorage.setItem('level-up-intro-seen','1'); } catch (_) {}
-    intro.hidden = true; door.hidden = false;
-    $('open-door').focus({preventScroll:true});
-  }
   function openDoor() {
     if (opened) return;
     opened = true; $('open-door').disabled = true;
-    door.classList.add('fading');
-    const fadeTime = reduced ? 0 : 320;
-    setTimeout(() => door.classList.add('open'), fadeTime);
-    setTimeout(() => {
+    const finish = () => {
       door.hidden=true; main.inert=false; document.body.classList.remove('gated');
       $('hero-title').tabIndex=-1; $('hero-title').focus({preventScroll:true});
-    }, reduced ? 0 : 1580);
+    };
+    if (reduced) { finish(); return; }
+    door.classList.add('fading');
+    setTimeout(() => door.classList.add('open'), 300);
+    setTimeout(() => door.classList.add('entering'), 1050);
+    setTimeout(() => door.classList.add('reveal'), 2150);
+    setTimeout(finish, 2700);
   }
   if (location.hash && location.hash !== '#home') return;
   document.body.classList.add('gated'); main.inert=true;
   $('open-door').addEventListener('click', openDoor);
-  $('skip-intro').addEventListener('click', showDoor);
-  if (reduced) { showDoor(); return; }
-  intro.hidden=false; $('skip-intro').focus({preventScroll:true});
-  const duration = seen ? 500 : 2300, began = performance.now();
-  timer = setInterval(() => {
-    const elapsed = performance.now() - began, progress = elapsed / duration;
-    let percent = Math.min(99, Math.floor(progress / .84 * 99));
-    if (progress >= .94) { percent=100; $('loader-text').textContent='LEVEL UNLOCKED'; }
-    $('load-fill').style.width=percent+'%'; $('load-percent').textContent=percent+'%';
-    if (progress >= 1) showDoor();
-  }, 35);
+  door.hidden=false;
 })();
