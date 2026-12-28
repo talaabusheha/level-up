@@ -56,7 +56,7 @@ function run(search, initial) {
     URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},
     localStorage:{getItem:()=>null,setItem(){}},navigator:{},
     performance:{now:()=>0},setInterval:fn=>{intervals.push(fn);return intervals.length;},
-    clearInterval(){},setTimeout:fn=>{timeouts.push(fn);},ImageData:undefined};
+    clearInterval(){},clearTimeout(){},setTimeout:fn=>{timeouts.push(fn);},ImageData:undefined};
   vm.runInNewContext(js,context);
   return {get,body,intervals,timeouts,setNow:v=>now=v,blob:()=>blob,downloadName:()=>downloadName};
 }
@@ -79,7 +79,7 @@ for(const state of ['before','live','after']){
 }
 t=run('',start-1000);
 assert.equal(t.get('door-screen').hidden,false);
-t.get('open-door').click();t.timeouts.forEach(fn=>fn());assert.equal(t.get('door-screen').hidden,true);
+t.get('open-door').click();while(t.timeouts.length)t.timeouts.shift()();assert.equal(t.get('door-screen').hidden,true);
 t.get('ics-download').click();assert.equal(t.downloadName(),'Level-Up-Grand-Opening.ics');
 t.blob().text().then(ics=>{
   assert(ics.includes('DTSTART:20270116T190000Z'));

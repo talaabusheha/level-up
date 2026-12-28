@@ -263,21 +263,55 @@ const SITE_URL = 'https://your-invite-link.vercel.app';
 
   // The overlay is an optional enhancement; without JS the invitation remains readable.
   const door = $('door-screen'), main = $('invitation');
-  let opened = false;
+  const video = $('entry-video');
+  let opened = false, fallback = false, revealing = false, completed = false, playbackTimeout;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function finish() {
+    if (completed) return;
+    completed = true;
+    clearTimeout(playbackTimeout);
+    if (typeof video.pause === 'function') video.pause();
+    door.hidden=true; main.inert=false; document.body.classList.remove('gated');
+    $('hero-title').tabIndex=-1; $('hero-title').focus({preventScroll:true});
+  }
+  function revealInvitation() {
+    if (completed || revealing) return;
+    revealing = true;
+    door.classList.add('reveal');
+    setTimeout(finish, 550);
+  }
+  function playDoorAnimation() {
+    if (fallback || completed) return;
+    fallback = true;
+    clearTimeout(playbackTimeout);
+    if (typeof video.pause === 'function') video.pause();
+    door.classList.remove('video-playing');
+    door.classList.add('fading');
+    setTimeout(() => door.classList.add('open'), 300);
+    setTimeout(() => door.classList.add('entering'), 1250);
+    setTimeout(revealInvitation, 3050);
+  }
   function openDoor() {
     if (opened) return;
     opened = true; $('open-door').disabled = true;
-    const finish = () => {
-      door.hidden=true; main.inert=false; document.body.classList.remove('gated');
-      $('hero-title').tabIndex=-1; $('hero-title').focus({preventScroll:true});
-    };
     if (reduced) { finish(); return; }
     door.classList.add('fading');
-    setTimeout(() => door.classList.add('open'), 300);
-    setTimeout(() => door.classList.add('entering'), 1050);
-    setTimeout(() => door.classList.add('reveal'), 2150);
-    setTimeout(finish, 2700);
+    if (typeof video.play !== 'function') { playDoorAnimation(); return; }
+    video.addEventListener('playing', () => {
+      if (fallback || completed) { video.pause(); return; }
+      clearTimeout(playbackTimeout);
+      door.classList.add('video-playing');
+      setTimeout(() => door.classList.add('open'), 300);
+      setTimeout(() => door.classList.add('entering'), 1250);
+    }, {once:true});
+    video.addEventListener('ended', revealInvitation, {once:true});
+    video.addEventListener('error', playDoorAnimation, {once:true});
+    playbackTimeout=setTimeout(playDoorAnimation, 1800);
+    try {
+      video.muted=true;
+      const playing=video.play();
+      if (playing && typeof playing.catch === 'function') playing.catch(playDoorAnimation);
+    } catch (_) { playDoorAnimation(); }
   }
   if (location.hash && location.hash !== '#home') return;
   document.body.classList.add('gated'); main.inert=true;

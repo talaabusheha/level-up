@@ -41,11 +41,16 @@
   </svg>
   <div id="door-screen" class="door-screen" hidden>
     <div class="door-stage">
-      <div class="door-back" aria-hidden="true"></div>
+      <div class="door-back" aria-hidden="true">
+        <div class="scene-wide"></div>
+        <video id="entry-video" class="entry-video" src="assets/level-up-interior.mp4" preload="auto" muted playsinline></video>
+        <div class="scene-lighting"></div>
+        <div class="scene-vignette"></div>
+      </div>
       <div class="door-frame" aria-hidden="true"></div>
       <div class="leaf left" aria-hidden="true"><span class="door-glass"></span><img src="assets/logo.png" alt=""></div>
       <div class="leaf right" aria-hidden="true"><span class="door-glass"></span><img src="assets/logo.png" alt=""></div>
-      <button id="open-door" class="open-door" type="button" aria-label="Enter the barber shop"></button>
+      <button id="open-door" class="open-door" type="button" aria-label="Push the door to enter the barber shop"><span class="door-prompt" aria-hidden="true">Push the door</span></button>
     </div>
   </div>
   <main id="invitation">
