@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0506">
+  <title>You're Invited | Level Up Barber Shop Grand Opening</title>
+  <meta name="description" content="Sat, Jan 16, 2027 · 2 PM · Jacksonville Beach. Live DJ, giveaways, prizes. Everyone is invited!">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="You're Invited: Level Up Barber Shop Grand Opening">
+  <meta property="og:description" content="Sat, Jan 16, 2027 · 2 PM · Jacksonville Beach. Live DJ, giveaways, prizes. Everyone is invited!">
+  <meta property="og:url" content="https://your-invite-link.vercel.app/">
+  <meta property="og:image" content="https://your-invite-link.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="You're Invited: Level Up Barber Shop Grand Opening">
+  <meta name="twitter:description" content="Sat, Jan 16, 2027 · 2 PM · Jacksonville Beach. Live DJ, giveaways, prizes. Everyone is invited!">
+  <meta name="twitter:image" content="https://your-invite-link.vercel.app/assets/og-image.png">
+  <link rel="icon" href="assets/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="experience.css">
+  <script src="logo-paths.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-dj" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v7H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm18 0h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 10h18v4H3zM5 14v7h14v-7M12 10v11M12 10C5 10 4 7 6 5c2-2 6 2 6 5Zm0 0c7 0 8-3 6-5-2-2-6 2-6 5Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5M12 14v5m-5 2h10m-8-2h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="m8 15 12-12M16 15 4 3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM7 3v6m10-6v6M3 11h18"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4m-6 6 6 4"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 18V6h5a3 3 0 0 1 0 6H9"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <div id="intro" class="intro-screen" hidden>
+    <button id="skip-intro" class="intro-skip" type="button" aria-label="Skip intro">Skip</button>
+    <div class="loader">
+      <p class="kicker">LEVEL UP SYSTEM</p>
+      <strong id="loader-text">LOADING NEXT LEVEL…</strong>
+      <div class="load-track" aria-hidden="true"><span id="load-fill"></span></div>
+      <p id="load-percent">0%</p>
+    </div>
+  </div>
+  <div id="door-screen" class="door-screen" hidden>
+    <div class="door-stage">
+      <div class="door-back" aria-hidden="true"></div>
+      <div class="leaf left" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
+      <div class="leaf right" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
+      <button id="open-door" class="open-door" type="button" aria-label="Open the door to reveal the invitation"></button>
+    </div>
+  </div>
+  <main id="invitation">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="kicker">JACKSONVILLE BEACH, ARE YOU READY?</p>
+        <img class="hero-logo" src="assets/logo.png" alt="Level Up Barber Shop">
+        <p class="shop-name">LEVEL UP BARBER SHOP</p>
+        <h1 id="hero-title" class="chrome">GRAND OPENING</h1>
+        <p class="hero-date">SATURDAY, JANUARY 16, 2027<br><span>STARTING AT 2:00 PM</span></p>
+        <p class="hero-line">Get ready for an unforgettable celebration!</p>
+        <div id="time-state" class="time-state">
+          <div id="countdown" class="neon-countdown" aria-hidden="true">
+            <div class="countdown-emblem"><span class="cut-badge"><svg class="cut-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <g class="cut-handles" fill="none" stroke="#e9eaed" stroke-width="1.5">
+    <circle cx="4.5" cy="7.5" r="3.1"/><circle cx="4.5" cy="16.5" r="3.1"/>
+    <path d="M7 9.2 12 12 7 14.8"/>
+  </g>
+  <g class="cut-blade cut-blade-top"><path d="M11 11 22 3.5 Q20 8 12.5 12.8Z" fill="#f2f3f5" stroke="#e10600" stroke-width=".75"/></g>
+  <g class="cut-blade cut-blade-bottom"><path d="M11 13 22 20.5 Q20 16 12.5 11.2Z" fill="#c9ccd1" stroke="#e10600" stroke-width=".75"/></g>
+  <circle cx="12" cy="12" r="1.45" fill="#fff" stroke="#e10600" stroke-width=".75"/>
+</svg></span></div>
+            <div class="neon-rings">
+              <div class="neon-unit"><div class="neon-ring"><span id="days">00</span></div><span class="neon-label">days</span></div>
+              <div class="neon-unit"><div class="neon-ring"><span id="hours">00</span></div><span class="neon-label">hours</span></div>
+              <div class="neon-unit"><div class="neon-ring"><span id="minutes">00</span></div><span class="neon-label">minutes</span></div>
+              <div class="neon-unit"><div class="neon-ring"><span id="seconds">00</span></div><span class="neon-label">seconds</span></div>
+            </div>
+          </div>
+          <p id="countdown-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+          <div id="event-banner" class="state-banner" hidden></div>
+        </div>
+        <div id="after-booking" class="after-booking" hidden>
+          <a id="booksy-primary" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg> Book Your Next Cut <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p>Same shop. Same energy. Book anytime.</p>
+          <div id="after-actions" class="after-actions"></div>
+        </div>
+        <a class="scroll-link" href="#lineup">Explore the invitation <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <div class="cut-divider" aria-hidden="true"><span class="cut-dashes"></span><span class="cut-progress"></span><span class="cut-traveler cut-badge"><svg class="cut-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <g class="cut-handles" fill="none" stroke="#e9eaed" stroke-width="1.5">
+    <circle cx="4.5" cy="7.5" r="3.1"/><circle cx="4.5" cy="16.5" r="3.1"/>
+    <path d="M7 9.2 12 12 7 14.8"/>
+  </g>
+  <g class="cut-blade cut-blade-top"><path d="M11 11 22 3.5 Q20 8 12.5 12.8Z" fill="#f2f3f5" stroke="#e10600" stroke-width=".75"/></g>
+  <g class="cut-blade cut-blade-bottom"><path d="M11 13 22 20.5 Q20 16 12.5 11.2Z" fill="#c9ccd1" stroke="#e10600" stroke-width=".75"/></g>
+  <circle cx="12" cy="12" r="1.45" fill="#fff" stroke="#e10600" stroke-width=".75"/>
+</svg></span></div>
+    <section class="section" id="lineup" aria-labelledby="lineup-title">
+      <p class="kicker">OPENING DAY</p>
+      <h2 id="lineup-title" class="chrome">WHAT’S WAITING FOR YOU</h2>
+      <p class="section-lead">Scroll to unlock every level.</p>
+      <div class="level-map" id="level-map">
+        <ol class="levels">
+          <li class="level"><span class="level-track" aria-hidden="true"></span><span class="level-node"><svg class="icon" aria-hidden="true"><use href="#i-dj"/></svg><svg class="node-lock icon" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="level-content"><p class="level-tag">LVL 1</p><h3>LIVE DJ &amp; MUSIC</h3><p>The soundtrack for the whole opening.</p><span class="unlock-chip" aria-hidden="true">LEVEL UNLOCKED</span></div></li>
+          <li class="level"><span class="level-track" aria-hidden="true"></span><span class="level-node"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><svg class="node-lock icon" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="level-content"><p class="level-tag">LVL 2</p><h3>HAIR PRODUCT GIVEAWAYS</h3><p>Exclusive products to take home.</p><span class="unlock-chip" aria-hidden="true">LEVEL UNLOCKED</span></div></li>
+          <li class="level"><span class="level-track" aria-hidden="true"></span><span class="level-node"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><svg class="node-lock icon" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="level-content"><p class="level-tag">LVL 3</p><h3>AMAZING PRIZES</h3><p>Win big. No purchase necessary.</p><span class="unlock-chip" aria-hidden="true">LEVEL UNLOCKED</span></div></li>
+          <li class="level"><span class="level-track" aria-hidden="true"></span><span class="level-node"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><svg class="node-lock icon" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="level-content"><p class="level-tag">LVL 4</p><h3>EXCITING SURPRISES</h3><p>We're keeping some things secret until the day.</p><span class="unlock-chip" aria-hidden="true">LEVEL UNLOCKED</span></div></li>
+          <li class="level boss"><span class="level-track" aria-hidden="true"></span><span class="level-node"><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg><svg class="node-lock icon" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="level-content"><p class="level-tag">LVL 5 <span class="boss-badge">BOSS LEVEL</span></p><h3>PREMIUM BARBERING EXPERIENCE</h3><p>The main event: the Level Up chair.</p><span class="unlock-chip" aria-hidden="true">LEVEL UNLOCKED</span></div></li>
+        </ol>
+        <p class="map-finish">ALL LEVELS UNLOCKED · SEE YOU JAN 16</p>
+      </div>
+    </section>
+    <section class="section invite-section" aria-labelledby="invite-title">
+      <p class="kicker">THE INVITATION</p>
+      <h2 id="invite-title" class="chrome">EVERYONE IS INVITED!</h2>
+      <p class="section-lead">Bring your friends and family and celebrate the beginning of a new era in barbering!</p>
+      <div class="actions" id="actions">
+        <details id="calendar-menu" class="calendar-menu">
+          <summary><svg class="icon"><use href="#i-calendar"/></svg> Add to Calendar</summary>
+          <div class="menu-options"><a id="google-calendar" target="_blank" rel="noopener noreferrer">Google Calendar</a><button id="ics-download" type="button">Apple / Outlook</button></div>
+        </details>
+        <a id="directions" class="action-primary" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg> Get Directions</a>
+        <button id="share" type="button"><svg class="icon"><use href="#i-share"/></svg> Share the Invite</button>
+      </div>
+      <p id="share-status" class="status" role="status"></p>
+    </section>
+    <section class="section location" aria-labelledby="location-title">
+      <p class="kicker">FIND US</p>
+      <h2 id="location-title" class="chrome">JACKSONVILLE BEACH</h2>
+      <a id="address-link" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg><span id="address"></span></a>
+      <p class="parking-note"><svg class="icon"><use href="#i-parking"/></svg> Rooftop Parking Available for All Guests!</p>
+    </section>
+    <section class="section vip" aria-labelledby="vip-title">
+      <p class="kicker">YOUR STORY PASS</p>
+      <h2 id="vip-title" class="chrome">I’M COMING</h2>
+      <p class="section-lead">Create a personal VIP pass to save or share. Your name stays on this device.</p>
+      <label for="first-name">Your first name</label>
+      <div class="pass-form"><input id="first-name" autocomplete="given-name" maxlength="32" placeholder="First name"><button id="make-pass" type="button">Get my VIP pass</button></div>
+      <p id="pass-status" class="status" role="status"></p>
+      <div id="pass-result" hidden>
+        <canvas id="pass-canvas" width="1080" height="1920" aria-label="Your personalized Level Up VIP pass"></canvas>
+        <div class="pass-actions"><button id="share-pass" class="pass-primary" type="button">Share pass</button><button id="save-pass" type="button">Save image</button></div>
+        <a id="sms" class="sms-link">Tell the shop I’m coming by SMS</a>
+      </div>
+    </section>
+    <footer><p id="footer-booking" class="footer-booking">Can't make it on the 16th? <a id="booksy-footer" target="_blank" rel="noopener noreferrer">Book your cut on Booksy →</a></p><p class="kicker">NEW ENERGY. NEW EXPERIENCE. NEW LEVEL.</p><h2 class="chrome">IT’S TIME TO LEVEL UP!</h2><a class="footer-instagram" id="instagram" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg> Instagram</a></footer>
+  </main>
+  <noscript><style>.intro-screen,.door-screen{display:none!important}</style><p class="noscript">Enable JavaScript for the countdown, calendar and VIP pass. The event is Saturday, January 16, 2027 at 2 PM, 311 3rd St N, Suite 106, Jacksonville Beach, FL 32250.</p></noscript>
+</body>
+</html>
