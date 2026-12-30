@@ -5,7 +5,7 @@ const EVENT_END = '2027-01-16T18:00:00-05:00';
 const ADDRESS = '311 3rd St N, Suite 106, Jacksonville Beach, FL 32250';
 const MAPS_URL = 'https://maps.app.goo.gl/mcUVnGagWrHAFNqu8';
 const BOOKSY_URL = 'https://levelupbarbershop87.booksy.com/a/';
-const INSTAGRAM_URL = 'https://www.instagram.com/shoplevelupbarber/';
+const INSTAGRAM_URL = 'https://www.instagram.com/glowy.invites/';
 const SHOP_PHONE = '+19045686756';
 const SITE_URL = 'https://your-invite-link.vercel.app';
 

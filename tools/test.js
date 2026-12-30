@@ -66,7 +66,7 @@ assert.equal(t.get('countdown').hidden,false);
 assert.equal(t.get('seconds').textContent,'01');
 assert(t.get('google-calendar').href.includes('20270116T190000Z'));
 assert(t.get('google-calendar').href.includes('20270116T230000Z'));
-assert.equal(t.get('instagram').href,'https://www.instagram.com/shoplevelupbarber/');
+assert.equal(t.get('instagram').href,'https://www.instagram.com/glowy.invites/');
 t.setNow(start);t.intervals[0]();assert(t.get('event-banner').textContent.includes('LIVE NOW'));
 t.setNow(end);t.intervals[0]();assert(t.get('event-banner').textContent.includes('Thanks for leveling up'));
 assert(t.get('calendar-menu').hidden);
